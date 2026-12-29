@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMAD — Sistem Informasi &amp; Manajemen Madrasah Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#102A52">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Progress Bar Top (muncul hanya jika loading > 90ms) -->
+  <div id="top-loader" class="top-loader hidden" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- =====================================================================
+       MODE 1: PORTAL PUBLIK (Tampil langsung tanpa login)
+       ===================================================================== -->
+  <div id="view-public" class="view-shell active">
+    <header class="pub-nav">
+      <div class="container nav-inner">
+        <a href="javascript:void(0)" class="brand" onclick="pubNav('home')">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="brand-title" id="pub-brand-short">SIMAD</div>
+            <div class="brand-sub">Madrasah Terpadu</div>
+          </div>
+        </a>
+
+        <nav class="pub-links" aria-label="Navigasi Publik">
+          <a href="javascript:void(0)" onclick="pubNav('home')" data-pub="home" class="active">Beranda</a>
+          <a href="javascript:void(0)" onclick="pubScroll('sec-fasilitas')">Fasilitas</a>
+          <a href="javascript:void(0)" onclick="pubScroll('sec-program')">Program</a>
+          <a href="javascript:void(0)" onclick="pubScroll('sec-berita')">Berita</a>
+          <a href="javascript:void(0)" onclick="pubNav('ppdb')" data-pub="ppdb">PPDB Online</a>
+          <a href="javascript:void(0)" onclick="pubNav('cek-kwitansi')" data-pub="cek-kwitansi">Cek Kwitansi</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn-icon" onclick="toggleTheme()" aria-label="Ganti tema gelap atau terang" title="Ganti Tema">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="showView('login')">Masuk</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="pubNav('ppdb')">Daftar Sekarang</button>
+          <button type="button" class="btn-icon mobile-only" onclick="toggleMobilePubMenu()" aria-label="Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="pub-mobile-menu" class="pub-mobile-menu hidden">
+        <a href="javascript:void(0)" onclick="pubNav('home');toggleMobilePubMenu()">Beranda</a>
+        <a href="javascript:void(0)" onclick="pubScroll('sec-fasilitas');toggleMobilePubMenu()">Fasilitas</a>
+        <a href="javascript:void(0)" onclick="pubScroll('sec-program');toggleMobilePubMenu()">Program</a>
+        <a href="javascript:void(0)" onclick="pubScroll('sec-berita');toggleMobilePubMenu()">Berita</a>
+        <a href="javascript:void(0)" onclick="pubNav('ppdb');toggleMobilePubMenu()">PPDB Online</a>
+        <a href="javascript:void(0)" onclick="pubNav('cek-kwitansi');toggleMobilePubMenu()">Cek Kwitansi</a>
+        <a href="javascript:void(0)" onclick="showView('login');toggleMobilePubMenu()">Masuk Portal Internal</a>
+      </div>
+    </header>
+
+    <!-- Sub-halaman: Beranda Publik -->
+    <main id="pub-home" class="pub-page active">
+      <section class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-gold">✨ Penerimaan Peserta Didik Baru <span id="hero-ta">2026/2027</span></span>
+            <h1 class="display-title">Membentuk Generasi Cerdas, <span class="text-gold">Berkarakter</span>, dan Berprestasi</h1>
+            <p class="hero-desc" id="hero-institusi-desc">Kami berkomitmen memberikan pendidikan madrasah berkualitas yang memadukan ilmu pengetahuan modern, nilai-nilai akhlakul karimah, dan teknologi untuk masa depan yang lebih gemilang.</p>
+            <div class="hero-cta">
+              <button type="button" class="btn btn-primary" onclick="pubNav('ppdb')">Daftar PPDB Sekarang</button>
+              <button type="button" class="btn btn-outline" onclick="pubScroll('sec-program')">Lihat Program Unggulan</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-card-visual">
+              <div class="hero-illustration">
+                <svg viewBox="0 0 400 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                  <rect width="400" height="280" rx="20" fill="#102A52"/>
+                  <circle cx="330" cy="60" r="80" fill="#F5A623" fill-opacity="0.14"/>
+                  <circle cx="70" cy="240" r="65" fill="#1E40AF" fill-opacity="0.25"/>
+                  <rect x="40" y="55" width="320" height="170" rx="14" fill="#FFFFFF" fill-opacity="0.08" stroke="#FFFFFF" stroke-opacity="0.16"/>
+                  <path d="M200 85L265 115L200 145L135 115L200 85Z" fill="#F5A623"/>
+                  <path d="M155 127V162C155 162 175 178 200 178C225 178 245 162 245 162V127" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                  <text x="200" y="205" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600">Portal Digital Madrasah Terpadu</text>
+                </svg>
+              </div>
+              <div class="akreditasi-float">
+                <div class="akr-icon">🏆</div>
+                <div>
+                  <div class="akr-title">Akreditasi A (Unggul)</div>
+                  <div class="akr-sub">Standar Nasional Pendidikan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="container hero-pillars">
+          <div class="pillar-card"><span class="pillar-ico">📘</span><div><strong>Kurikulum Berkualitas</strong><small>Terpadu &amp; Berbasis Riset</small></div></div>
+          <div class="pillar-card"><span class="pillar-ico">👨‍🏫</span><div><strong>Guru Profesional</strong><small>Berpengalaman &amp; Inspiratif</small></div></div>
+          <div class="pillar-card"><span class="pillar-ico">🏅</span><div><strong>Prestasi</strong><small>Nasional &amp; Internasional</small></div></div>
+          <div class="pillar-card"><span class="pillar-ico">🕌</span><div><strong>Karakter &amp; Akhlak</strong><small>Berlandaskan Nilai Islami</small></div></div>
+        </div>
+      </section>
+
+      <section id="sec-fasilitas" class="band-muted">
+        <div class="container">
+          <div class="sec-head-split">
+            <div>
+              <span class="sec-badge">02 / FASILITAS</span>
+              <h2 class="sec-title">Fasilitas Unggulan</h2>
+              <p class="sec-sub">Lingkungan belajar yang aman, nyaman, dan modern untuk mendukung kegiatan belajar mengajar yang efektif.</p>
+            </div>
+          </div>
+          <div class="grid-4">
+            <div class="feat-card"><div class="feat-ico">🏫</div><h3>Ruang Kelas Nyaman</h3><p>Ruang kelas ber-AC dilengkapi proyektor interaktif dan sistem audio pembelajaran kondusif.</p></div>
+            <div class="feat-card"><div class="feat-ico">🔬</div><h3>Laboratorium Lengkap</h3><p>Laboratorium IPA, Komputer, dan Bahasa berstandar modern untuk riset ilmiah siswa.</p></div>
+            <div class="feat-card"><div class="feat-ico">⚽</div><h3>Sarana Olahraga</h3><p>Lapangan futsal, basket, dan area atletik terpadu untuk menyalurkan bakat olahraga.</p></div>
+            <div class="feat-card"><div class="feat-ico">📚</div><h3>Perpustakaan Modern</h3><p>Koleksi ribuan buku fisik dan akses perpustakaan digital dengan ruang baca tenang.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-program" class="band-white">
+        <div class="container">
+          <div class="sec-head-row">
+            <div>
+              <span class="sec-badge">03 / PROGRAM</span>
+              <h2 class="sec-title">Program Pendidikan Unggulan</h2>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="pubNav('ppdb')">Ikut Program →</button>
+          </div>
+          <div class="grid-4">
+            <div class="prog-card"><div class="prog-banner bg-navy">📖</div><div class="prog-body"><h3>Tahfidz Al-Qur'an</h3><p>Pembinaan hafalan Al-Qur'an bersanad dengan metode talaqqi terstruktur dan mutqin.</p></div></div>
+            <div class="prog-card"><div class="prog-banner bg-blue">🧪</div><div class="prog-body"><h3>Kelas Sains &amp; Riset</h3><p>Pembinaan intensif olimpiade sains, karya ilmiah remaja, dan teknologi terapan.</p></div></div>
+            <div class="prog-card"><div class="prog-banner bg-amber">🌐</div><div class="prog-body"><h3>Bilingual Class</h3><p>Pembelajaran aktif menggunakan Bahasa Arab dan Bahasa Inggris berwawasan global.</p></div></div>
+            <div class="prog-card"><div class="prog-banner bg-emerald">🎯</div><div class="prog-body"><h3>Ekstrakurikuler</h3><p>Pengembangan diri mulai dari Pramuka, Paskibra, Seni Kaligrafi, hingga Robotik.</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-berita" class="band-muted">
+        <div class="container">
+          <div class="sec-head-row">
+            <div>
+              <span class="sec-badge">04 / BERITA</span>
+              <h2 class="sec-title">Berita &amp; Kegiatan Terbaru</h2>
+            </div>
+          </div>
+          <div id="pub-berita-grid" class="grid-3"></div>
+        </div>
+      </section>
+
+      <section class="band-navy">
+        <div class="container stats-band-grid">
+          <div>
+            <span class="pill-gold-dark">05 / PRESTASI &amp; TESTIMONI</span>
+            <h2 class="sec-title text-white">Bersama Kami, Raih Masa Depan Gemilang</h2>
+            <p class="text-navy-muted">Setiap anak memiliki potensi luar biasa untuk menjadi pemimpin masa depan yang berilmu dan berakhlak mulia.</p>
+            <button type="button" class="btn btn-gold" onclick="pubNav('ppdb')">Daftar Sekarang →</button>
+          </div>
+          <div class="mini-stats-grid">
+            <div class="mini-stat"><div class="mini-stat-val">25+</div><div class="mini-stat-lbl">Tahun Pengalaman</div></div>
+            <div class="mini-stat"><div class="mini-stat-val" id="pub-stat-siswa">480+</div><div class="mini-stat-lbl">Siswa Aktif</div></div>
+            <div class="mini-stat"><div class="mini-stat-val">200+</div><div class="mini-stat-lbl">Prestasi</div></div>
+            <div class="mini-stat"><div class="mini-stat-val" id="pub-stat-guru">32+</div><div class="mini-stat-lbl">Guru Profesional</div></div>
+          </div>
+          <div class="quote-card">
+            <div class="quote-mark">“</div>
+            <p>“Madrasah ini membantu anak saya berkembang tidak hanya dalam bidang akademik dan hafalan Al-Qur'an, tetapi juga karakter, kedisiplinan, dan kepercayaan dirinya.”</p>
+            <div class="quote-author">— Orang Tua Siswa, Wali Murid Kelas XI</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sub-halaman: PPDB Online -->
+    <main id="pub-ppdb" class="pub-page hidden">
+      <div class="container py-section">
+        <div class="sec-head-row">
+          <div>
+            <span class="sec-badge">PPDB ONLINE</span>
+            <h1 class="sec-title">Penerimaan Peserta Didik Baru</h1>
+            <p class="sec-sub">Isi formulir pendaftaran di bawah ini atau cek status pendaftaran Anda menggunakan Nomor Pendaftaran / NISN.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="pubNav('home')">← Kembali ke Beranda</button>
+        </div>
+
+        <div class="ppdb-layout">
+          <div class="card">
+            <h2 class="card-title">Formulir Pendaftaran Siswa Baru</h2>
+            <form id="form-ppdb" onsubmit="handlePpdbSubmit(event)" class="form-grid">
+              <div class="form-group">
+                <label for="ppdb-nama">Nama Lengkap Calon Siswa *</label>
+                <input type="text" id="ppdb-nama" required placeholder="Contoh: Farhan Maulana">
+              </div>
+              <div class="form-group">
+                <label for="ppdb-nisn">NISN (Angka) *</label>
+                <input type="text" id="ppdb-nisn" required pattern="[0-9]{8,12}" placeholder="Contoh: 0098765401">
+              </div>
+              <div class="form-group">
+                <label for="ppdb-jk">Jenis Kelamin *</label>
+                <select id="ppdb-jk" required><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
+              </div>
+              <div class="form-group">
+                <label for="ppdb-ttl">Tempat, Tanggal Lahir</label>
+                <input type="text" id="ppdb-ttl" placeholder="Jakarta, 14 Juni 2011">
+              </div>
+              <div class="form-group">
+                <label for="ppdb-asal">Asal Sekolah *</label>
+                <input type="text" id="ppdb-asal" required placeholder="Contoh: MTsN 1 Kota">
+              </div>
+              <div class="form-group">
+                <label for="ppdb-jalur">Jalur Pendaftaran *</label>
+                <select id="ppdb-jalur" required>
+                  <option value="Reguler">Reguler</option>
+                  <option value="Prestasi">Prestasi Akademik / Non-Akademik</option>
+                  <option value="Tahfidz">Tahfidz Al-Qur'an</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="ppdb-wali">Nama Orang Tua / Wali *</label>
+                <input type="text" id="ppdb-wali" required placeholder="Nama lengkap wali">
+              </div>
+              <div class="form-group">
+                <label for="ppdb-wa">No. WhatsApp Wali *</label>
+                <input type="tel" id="ppdb-wa" required placeholder="0812xxxxxxxx">
+              </div>
+              <div class="form-group col-span-2">
+                <label for="ppdb-email">Email (Opsional, untuk notifikasi)</label>
+                <input type="email" id="ppdb-email" placeholder="email@contoh.com">
+              </div>
+              <div class="col-span-2">
+                <button type="submit" class="btn btn-primary w-full" id="btn-ppdb-submit">Kirim Pendaftaran PPDB</button>
+              </div>
+            </form>
+            <div id="ppdb-success-box" class="alert-box success hidden"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">Cek Status Pendaftaran</h2>
+            <p class="text-muted mb-3">Masukkan Nomor Pendaftaran (misal: <code>PPDB-2026-0001</code>) atau NISN Anda.</p>
+            <form onsubmit="handlePpdbCek(event)" class="flex-gap">
+              <input type="text" id="ppdb-cek-q" required placeholder="No. Pendaftaran / NISN">
+              <button type="submit" class="btn btn-primary">Cek</button>
+            </form>
+            <div id="ppdb-cek-result" class="mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Sub-halaman: Verifikasi Kwitansi Publik -->
+    <main id="pub-cek-kwitansi" class="pub-page hidden">
+      <div class="container py-section" style="max-width: 640px;">
+        <div class="card">
+          <h1 class="card-title">Verifikasi Keaslian Kwitansi Pembayaran</h1>
+          <p class="text-muted mb-3">Masukkan kode verifikasi QR (contoh: <code>KW-2026-000001.AbC123xy</code>) untuk memastikan keabsahan kwitansi digital SIMAD.</p>
+          <form onsubmit="handleVerifyKwitansi(event)" class="flex-gap">
+            <input type="text" id="kwitansi-kode-input" required placeholder="KW-2026-xxxxxx.xxxxxxxx">
+            <button type="submit" class="btn btn-primary">Verifikasi</button>
+          </form>
+          <div id="kwitansi-verify-result" class="mt-4"></div>
+          <div class="mt-4"><button type="button" class="btn btn-outline btn-sm" onclick="pubNav('home')">← Kembali</button></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="pub-footer">
+      <div class="container footer-grid">
+        <div>
+          <div class="brand-title text-white" id="footer-institusi">SIMAD Madrasah</div>
+          <p class="text-navy-muted mt-2">Sistem Informasi &amp; Manajemen Madrasah Terpadu yang berkomitmen mencetak generasi cerdas, berkarakter, dan berprestasi.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="javascript:void(0)" onclick="pubNav('home')">Beranda</a></li>
+            <li><a href="javascript:void(0)" onclick="pubNav('ppdb')">PPDB Online</a></li>
+            <li><a href="javascript:void(0)" onclick="pubNav('cek-kwitansi')">Cek Kwitansi</a></li>
+            <li><a href="javascript:void(0)" onclick="showView('login')">Portal Staff</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Kontak Kami</h4>
+          <p class="text-navy-muted" id="footer-alamat">Jl. Pendidikan No. 123, Jakarta Selatan</p>
+          <p class="text-navy-muted" id="footer-telp">(021) 1234-5678</p>
+          <p class="text-navy-muted" id="footer-email">info@madrasah.sch.id</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 SIMAD — Sistem Informasi &amp; Manajemen Madrasah Terpadu</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODE 2: HALAMAN LOGIN STAFF MULTI-ROLE
+       ===================================================================== -->
+  <div id="view-login" class="view-shell hidden">
+    <div class="login-wrapper">
+      <div class="login-card">
+        <div class="login-header">
+          <div class="login-logo">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h1 class="login-brand">SIMAD</h1>
+          <p class="text-muted">Sistem Informasi &amp; Manajemen Madrasah Terpadu</p>
+        </div>
+
+        <h2 class="login-title">Masuk ke SIMAD</h2>
+        <p class="text-muted mb-3">Silakan masuk menggunakan akun resmi madrasah Anda.</p>
+
+        <div class="role-grid" role="radiogroup" aria-label="Pilih Peran">
+          <button type="button" class="role-pill active" data-role="Admin" onclick="selectLoginRole('Admin', 'admin@madrasah.sch.id', 'admin123')">
+            <strong>Admin / Operator</strong><small>Kelola data &amp; sistem</small>
+          </button>
+          <button type="button" class="role-pill" data-role="Bendahara" onclick="selectLoginRole('Bendahara', 'bendahara@madrasah.sch.id', 'bendahara123')">
+            <strong>Bendahara</strong><small>Tagihan &amp; kas umum</small>
+          </button>
+          <button type="button" class="role-pill" data-role="Guru" onclick="selectLoginRole('Guru', 'guru@madrasah.sch.id', 'guru123')">
+            <strong>Guru</strong><small>Presensi &amp; jadwal</small>
+          </button>
+          <button type="button" class="role-pill" data-role="Kepala" onclick="selectLoginRole('Kepala', 'kepala@madrasah.sch.id', 'kepala123')">
+            <strong>Kepala Madrasah</strong><small>Laporan &amp; monitoring</small>
+          </button>
+        </div>
+
+        <form id="form-login" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required value="admin@madrasah.sch.id" placeholder="nama@madrasah.sch.id">
+          </div>
+          <div class="form-group">
+            <label for="login-sandi">Kata Sandi</label>
+            <input type="password" id="login-sandi" required value="admin123" placeholder="Masukkan kata sandi">
+          </div>
+          <button type="submit" class="btn btn-primary w-full" id="btn-login-submit">Masuk</button>
+        </form>
+
+        <div class="login-footer-note">
+          <a href="javascript:void(0)" onclick="showView('public')">← Kembali ke Portal Publik</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODE 3: PANEL INTERNAL (Sidebar RBAC + Workspace SPA)
+       ===================================================================== -->
+  <div id="view-internal" class="view-shell hidden">
+    <div class="app-layout">
+      <!-- Sidebar -->
+      <aside id="app-sidebar" class="sidebar" aria-label="Menu Internal">
+        <div class="sidebar-head">
+          <div class="brand">
+            <div class="brand-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <div>
+              <div class="brand-title" id="sb-brand">SIMAD</div>
+              <div class="brand-sub" id="sb-ta">TA 2026/2027</div>
+            </div>
+          </div>
+          <button type="button" class="btn-icon mobile-only" onclick="toggleSidebar()" aria-label="Tutup Menu">✕</button>
+        </div>
+
+        <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+        <div class="sidebar-foot">
+          <button type="button" class="nav-item text-danger" onclick="logout()">
+            <span class="nav-ico">🚪</span><span>Keluar</span>
+          </button>
+        </div>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="toggleSidebar()"></div>
+
+      <!-- Main Area -->
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="btn-icon mobile-only" onclick="toggleSidebar()" aria-label="Buka Menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <h1 id="page-title" class="topbar-title">Dashboard</h1>
+            <span class="ta-chip" id="topbar-ta">TA 2026/2027</span>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="btn btn-outline btn-sm" onclick="refreshCurrentPage()" title="Segarkan Data dari Server">↻ Segarkan</button>
+            <button type="button" class="btn-icon" onclick="toggleTheme()" aria-label="Ganti Tema" title="Mode Gelap / Terang">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="user-chip">
+              <div class="avatar" id="user-avatar">AD</div>
+              <div class="user-meta">
+                <strong id="user-name">Admin</strong>
+                <small id="user-role">Admin</small>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main id="internal-content" class="internal-content"></main>
+
+        <!-- Mobile Bottom Nav (4 menu cepat) -->
+        <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Navigasi Cepat"></nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL GLOBAL PREVIEW & DIALOG (Selalu di atas, bukan tab baru)
+       ===================================================================== -->
+  <div id="global-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box" id="global-modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Pratinjau</h3>
+        <button type="button" class="btn-icon" onclick="closeModal()" aria-label="Tutup">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+    <script src="./config.js"></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>
